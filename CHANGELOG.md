@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.0.1-beta.2
+
+- **Card missing after a fresh load.** The card borrowed Lit from Home Assistant's own elements
+  and failed when it loaded before them (a direct link, a wall tablet after a restart). Lit is now
+  bundled.
+
 ## 0.0.1-beta.1
 
 First test release.

@@ -11,26 +11,16 @@ import {
   writeRemembered,
 } from "./helpers.js";
 import { translator } from "./translations.js";
+// Lit is bundled instead of borrowed from Home Assistant's own elements: a resource can run
+// before those are defined (cold start, direct link, a tablet after a restart), and then
+// `class … extends undefined` broke the card for the rest of the page's life.
+import { LitElement, html, css } from "lit";
 
 // Filled in by scripts/build.mjs from package.json.
 // eslint-disable-next-line no-undef
 const VERSION = typeof __CARD_VERSION__ === "string" ? __CARD_VERSION__ : "dev";
 const OPENED_EVENT = "fold-card-opened";
 
-const getLit = () => {
-  const base =
-    customElements.get("hui-masonry-view") ||
-    customElements.get("ha-panel-lovelace") ||
-    customElements.get("ha-app");
-  const LitElement = base ? Object.getPrototypeOf(base) : window.LitElement;
-  return {
-    LitElement,
-    html: LitElement?.prototype?.html || window.html,
-    css: LitElement?.prototype?.css || window.css,
-  };
-};
-
-const { LitElement, html, css } = getLit();
 const nothing = "";
 
 const fireEvent = (node, type, detail) => {
